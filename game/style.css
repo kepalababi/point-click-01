@@ -1,0 +1,44 @@
+/* The Lighthouse Keeper's Last Night — layout for a 1280x720 stage. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #070a14; height: 100%; overflow: hidden; }
+body { font-family: Georgia, 'Times New Roman', serif; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+#scene { display: block; width: 1280px; height: 720px; }
+#title {
+  position: absolute; top: 14px; left: 18px; color: #f2ecd2;
+  font-size: 22px; font-weight: bold; letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+#objective {
+  position: absolute; top: 16px; right: 18px; max-width: 430px; text-align: right;
+  color: #cdd6f4; font-size: 15px; font-style: italic;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+#dialogue {
+  position: absolute; left: 24px; right: 300px; bottom: 18px; min-height: 64px;
+  background: rgba(8, 10, 22, 0.82); border: 1px solid rgba(255, 220, 130, 0.45);
+  border-radius: 8px; padding: 12px 16px; color: #f0ead6; font-size: 18px; line-height: 1.45;
+}
+#speaker { color: #ffd97a; font-weight: bold; }
+#caret { color: #ffd97a; animation: blink 1s steps(1) infinite; }
+#dialogue:not(.typing) #caret { visibility: hidden; }
+@keyframes blink { 50% { opacity: 0; } }
+#inventory {
+  position: absolute; right: 24px; bottom: 18px; display: flex; gap: 10px;
+  background: rgba(8, 10, 22, 0.82); border: 1px solid rgba(255, 220, 130, 0.45);
+  border-radius: 8px; padding: 10px;
+}
+.slot {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 86px; padding: 8px 4px 6px; cursor: pointer;
+  background: rgba(255, 220, 130, 0.08); border: 1px solid rgba(255, 220, 130, 0.25);
+  border-radius: 6px; color: #f0ead6; font-family: Georgia, serif;
+}
+.slot:hover { background: rgba(255, 220, 130, 0.2); }
+.slot.selected { border-color: #ffd97a; background: rgba(255, 220, 130, 0.32); box-shadow: 0 0 0 2px rgba(255, 217, 122, 0.5); }
+.slot .glyph { font-size: 26px; line-height: 1; }
+.slot .name { font-size: 12px; text-align: center; }
+#hint {
+  position: absolute; left: 24px; bottom: 96px; color: rgba(220, 228, 245, 0.75);
+  font-size: 13px; font-style: italic; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
